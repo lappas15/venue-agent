@@ -2,27 +2,27 @@ import { useState } from "react";
 import Head from "next/head";
 
 const REQUIREMENTS = {
-  budget: "Up to £1,500 venue hire (bar deal also considered)",
-  capacity: "80–120 people",
-  vibe: "Upmarket, not a club — gallery, arts space, bar with character",
-  zones: "Zone 1–2 London",
-  nights: "Thursday, Friday, or Saturday",
-  needs: "Dance floor or clearable space, live band permitted, good acoustics",
+  Budget: "Up to £1,500 hire (bar deal considered)",
+  Capacity: "80–120 people",
+  Vibe: "Upmarket, not a club",
+  Location: "Zone 1–2 London",
+  Nights: "Thursday, Friday or Saturday",
+  Needs: "Clearable space, live band OK, good acoustics",
 };
 
 const SEED_VENUES = [
-  { name: "Rich Mix", area: "Shoreditch", zone: "Zone 1", type: "Arts centre", notes: "Flexible spaces, cultural events, not a club. Known for live music and arts programming." },
-  { name: "EartH Hackney", area: "Hackney", zone: "Zone 2", type: "Arts venue", notes: "Multiple room sizes, beautiful interiors, bar deal possible on quieter nights." },
-  { name: "The Pickle Factory", area: "Bethnal Green", zone: "Zone 2", type: "Event space", notes: "Intimate, upmarket feel, often works with independent promoters." },
-  { name: "Colour Factory", area: "Hackney Wick", zone: "Zone 2", type: "Event space", notes: "Multiple rooms, flexible hire, independent promoter friendly." },
-  { name: "Corsica Studios", area: "Elephant & Castle", zone: "Zone 1", type: "Arts/Event", notes: "Bar deal model, arts-adjacent, not purely club-coded." },
-  { name: "Oranj", area: "Elephant & Castle", zone: "Zone 1", type: "Bar/Event", notes: "Already on wishlist. Dance-forward, bar-revenue model." },
-  { name: "NT's Loft", area: "Central London", zone: "Zone 1–2", type: "Private hire", notes: "On wishlist. Contact form available. Upmarket private event space." },
-  { name: "Mele e Pere", area: "Soho", zone: "Zone 1", type: "Restaurant-bar", notes: "Basement space, could negotiate private hire with bar take." },
-  { name: "Oval Space", area: "Bethnal Green", zone: "Zone 2", type: "Event space", notes: "Warehouse aesthetic, bar deal possible for off-peak nights." },
-  { name: "The Laundry", area: "Hackney", zone: "Zone 2", type: "Bar/Event", notes: "Upmarket bar, clearable space, strong arts community links." },
-  { name: "Netil360", area: "London Fields", zone: "Zone 2", type: "Rooftop/Event", notes: "Outdoor and indoor options, distinctive venue, bar-revenue model." },
-  { name: "Studio Voltaire", area: "Clapham", zone: "Zone 2", type: "Arts space", notes: "Gallery + event space, good acoustics, community-facing events." },
+  { name: "Rich Mix", area: "Shoreditch", zone: "Zone 1", type: "Arts centre", notes: "Flexible spaces, cultural programming, not a club. Well-known for live music events." },
+  { name: "EartH Hackney", area: "Hackney", zone: "Zone 2", type: "Arts venue", notes: "Beautiful interiors, multiple room sizes. Bar deal possible on quieter nights." },
+  { name: "The Pickle Factory", area: "Bethnal Green", zone: "Zone 2", type: "Event space", notes: "Intimate and upmarket. Works regularly with independent promoters." },
+  { name: "Colour Factory", area: "Hackney Wick", zone: "Zone 2", type: "Event space", notes: "Multiple rooms, flexible hire terms, independent promoter friendly." },
+  { name: "Corsica Studios", area: "Elephant & Castle", zone: "Zone 1", type: "Arts/Event", notes: "Bar deal model, arts-adjacent. Not purely club-coded." },
+  { name: "Oranj", area: "Elephant & Castle", zone: "Zone 1", type: "Bar/Event", notes: "On wishlist. Dance-forward venue with bar-revenue model." },
+  { name: "NT's Loft", area: "Central London", zone: "Zone 1–2", type: "Private hire", notes: "On wishlist. Upmarket private event space with contact form." },
+  { name: "Mele e Pere", area: "Soho", zone: "Zone 1", type: "Restaurant-bar", notes: "Basement space. Could negotiate private hire with bar take." },
+  { name: "Oval Space", area: "Bethnal Green", zone: "Zone 2", type: "Event space", notes: "Warehouse aesthetic. Bar deal possible for off-peak nights." },
+  { name: "The Laundry", area: "Hackney", zone: "Zone 2", type: "Bar/Event", notes: "Upmarket bar with clearable space. Strong arts community links." },
+  { name: "Netil360", area: "London Fields", zone: "Zone 2", type: "Rooftop/Event", notes: "Distinctive indoor/outdoor options. Bar-revenue model." },
+  { name: "Studio Voltaire", area: "Clapham", zone: "Zone 2", type: "Arts space", notes: "Gallery plus event space. Good acoustics, community-facing." },
 ];
 
 const EMAIL_TEMPLATE = (venueName, contactName) => `Subject: Venue Enquiry – Live Music & Dance Event (Thu/Fri/Sat, ~100 guests)
@@ -31,40 +31,40 @@ Hi ${contactName || "there"},
 
 I hope this finds you well. I'm reaching out about potentially hosting a live music and dance event at ${venueName} later this year.
 
-Here's a quick overview:
+A quick overview of what we have in mind:
 
-• Event type: Live band dance night (upmarket, not a club night — think sophisticated social dancing with a live Afrobeats/Latin/soul band)
+• Event type: Live band dance night — upmarket, not a club night. Think sophisticated social dancing with a live Afrobeats/Latin/soul band and a well-dressed crowd
 • Expected attendance: 80–120 guests (ticketed)
 • Date: Thursday, Friday, or Saturday — flexible on exact date, targeting Autumn 2026
-• Duration: ~5–6 hours (including setup)
+• Duration: approximately 5–6 hours including setup
 • Band: 3 x 40-minute live sets
 
-We're a small independent team organising this for the first time, with a dedicated community of dancers and music lovers in London. The event would be ticketed (£15–20), fully organised on our side, and we'd bring a crowd who will be buying drinks throughout the evening.
+We're a small independent team organising this for the first time, with a dedicated community of dancers and music lovers across London. The event will be ticketed at £15–20, fully organised on our side, and we'll bring a crowd who will be buying drinks throughout the evening.
 
-We're ideally looking for a flat hire arrangement up to £1,500, or — if it works better for you — a bar-revenue model where you retain bar takings in lieu of hire fees.
+We're ideally looking for a flat hire arrangement up to £1,500, or — if it works better for you — a bar-revenue model where you retain bar takings in lieu of a hire fee.
 
-Could you let us know if ${venueName} might be available for this kind of event, and what your typical terms look like? We're happy to jump on a quick call too.
+Would ${venueName} be available for this kind of event, and what do your typical terms look like? We'd love to jump on a quick call if easier.
 
 Many thanks,
 [Your name]
 [Phone number]`;
 
-const STATUS_COLORS = {
-  "Not contacted": "#555",
-  "Enquiry sent": "#b8860b",
-  "Responded": "#2e7d32",
-  "Not suitable": "#8b0000",
-  "Follow up needed": "#1565c0",
+const STATUS_OPTIONS = ["Not contacted", "Enquiry sent", "Responded", "Follow up needed", "Not suitable"];
+
+const STATUS_STYLES = {
+  "Not contacted":    { bg: "#f0ede8", color: "#999" },
+  "Enquiry sent":     { bg: "#fef9ec", color: "#92660a" },
+  "Responded":        { bg: "#f0f7f1", color: "#2d6a3f" },
+  "Follow up needed": { bg: "#eef3fb", color: "#2d4fa0" },
+  "Not suitable":     { bg: "#fdf0f0", color: "#a02d2d" },
 };
-const STATUS_OPTIONS = Object.keys(STATUS_COLORS);
 
 function scoreVenue(v) {
   let s = 0;
   if (v.zone?.includes("Zone 1") || v.zone?.includes("Zone 2")) s += 2;
   if (["bar", "revenue", "bar deal", "bar-revenue", "bar take"].some(k => v.notes?.toLowerCase().includes(k))) s += 3;
   if (["not a club", "not purely club", "arts", "gallery", "restaurant", "bar/event"].some(k => (v.notes + v.type).toLowerCase().includes(k))) s += 2;
-  s += 2;
-  s += 1;
+  s += 3;
   return Math.min(10, Math.round((s / 10) * 10));
 }
 
@@ -87,13 +87,16 @@ export default function VenueAgent() {
   const runSearch = async () => {
     setSearching(true);
     setSearchLog([]);
-    log("Initialising venue search agent…");
+    log("Starting venue search…");
 
     const queries = [
       "event space hire London Zone 1 2 live music dance bar deal",
       "arts venue private hire London Zone 1 Zone 2 band acoustic upmarket",
-      "upmarket bar basement event space London Shoreditch Hackney Brixton private hire",
-      "independent promoter venue London affordable hire live band",
+      "upmarket bar basement event space London Shoreditch Hackney private hire",
+      "independent promoter venue London affordable hire live band Zone 2",
+      "private hire venue London Thursday Friday live band dance",
+      "gallery space event hire London Dalston Peckham Brixton",
+      "supper club private dining event space London Zone 1 Zone 2",
     ];
 
     const existingNames = venues.map(v => v.name);
@@ -109,9 +112,9 @@ export default function VenueAgent() {
             max_tokens: 1000,
             tools: [{ type: "web_search_20250305", name: "web_search" }],
             system: `You are a venue researcher for a live music dance event in London.
-Find event spaces in Zone 1-2 London that: are NOT clubs, are upmarket/arts/bar spaces, allow live bands, capacity 80-120, and might offer bar-deal arrangements (no flat hire fee or low hire up to £1,500).
-Return ONLY a JSON array of new venues not already in this list: ${existingNames.join(", ")}.
-Each object: {name, area, zone, type, notes, website}. Max 3 venues. No preamble, no markdown fences, only raw JSON array.`,
+Find event spaces in Zone 1-2 London that: are NOT clubs, are upmarket/arts/bar spaces, allow live bands, capacity 80-120, hire up to £1,500 or bar-deal.
+Return ONLY a JSON array of venues not already in: ${existingNames.join(", ")}.
+Each object: {name, area, zone, type, notes}. Max 8 venues. No preamble, no markdown, only raw JSON array.`,
             messages: [{ role: "user", content: q }],
           }),
         });
@@ -129,29 +132,24 @@ Each object: {name, area, zone, type, notes, website}. Max 3 venues. No preamble
                 .filter(v => v.name && !existing.has(v.name.toLowerCase()))
                 .map(v => ({ ...v, score: scoreVenue(v), status: "Not contacted", userNotes: "", emailCopied: false, isNew: true }));
               if (newOnes.length > 0) {
-                log(`Found ${newOnes.length} new venue(s): ${newOnes.map(v => v.name).join(", ")}`);
+                log(`Found ${newOnes.length} new: ${newOnes.map(v => v.name).join(", ")}`);
                 return [...prev, ...newOnes].sort((a, b) => b.score - a.score);
               }
               return prev;
             });
           }
-        } catch {
-          log("No new venues extracted from this pass.");
-        }
+        } catch { log("No new venues in this pass."); }
 
-        await new Promise(r => setTimeout(r, 700));
-      } catch (err) {
-        log(`Error: ${err.message}`);
-      }
+        await new Promise(r => setTimeout(r, 600));
+      } catch (err) { log(`Error: ${err.message}`); }
     }
 
     log("Search complete ✓");
     setSearching(false);
   };
 
-  const updateVenue = (name, field, value) => {
+  const updateVenue = (name, field, value) =>
     setVenues(prev => prev.map(v => v.name === name ? { ...v, [field]: value } : v));
-  };
 
   const copyEmail = (venue) => {
     navigator.clipboard.writeText(EMAIL_TEMPLATE(venue.name, ""));
@@ -170,162 +168,144 @@ Each object: {name, area, zone, type, notes, website}. Max 3 venues. No preamble
     <>
       <Head>
         <title>Venue Agent · Aliyah Dance Event</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>{`
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+          body { background: #faf8f5; font-family: 'DM Sans', sans-serif; color: #1a1a1a; }
+          input, textarea, select { font-family: 'DM Sans', sans-serif; }
+          textarea { resize: vertical; }
+          ::selection { background: #e8d5c4; }
+          ::-webkit-scrollbar { width: 4px; }
+          ::-webkit-scrollbar-thumb { background: #d4cdc4; border-radius: 2px; }
+        `}</style>
       </Head>
 
-      <div style={{ minHeight: "100vh", background: "#0a0a0a" }}>
+      <div style={{ minHeight: "100vh", background: "#faf8f5" }}>
+
         {/* Header */}
-        <div style={{ borderBottom: "1px solid #1a1a1a", padding: "24px 28px 18px", position: "sticky", top: 0, background: "#0a0a0a", zIndex: 10 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
-            <div>
-              <div style={{ fontSize: 10, letterSpacing: "0.2em", color: "#555", textTransform: "uppercase", marginBottom: 5 }}>Aliyah Dance Event · 2026</div>
-              <h1 style={{ margin: 0, fontSize: 22, fontWeight: 400, color: "#f5efe8", letterSpacing: "-0.02em" }}>🏛 Venue Outreach Agent</h1>
+        <div style={{
+          background: "#fff",
+          borderBottom: "1px solid #ede8e1",
+          padding: "20px 32px",
+          position: "sticky", top: 0, zIndex: 10,
+        }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+              <div>
+                <div style={{ fontSize: 10, letterSpacing: "0.18em", color: "#b0a898", textTransform: "uppercase", marginBottom: 4, fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>
+                  Aliyah Dance Event · 2026
+                </div>
+                <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 24, fontWeight: 400, color: "#1a1a1a", letterSpacing: "-0.01em" }}>
+                  Venue Outreach
+                </h1>
+              </div>
+
+              <div style={{ display: "flex", gap: 24 }}>
+                {[["Total", stats.total, "#c97d4e"], ["Contacted", stats.contacted, "#92660a"], ["Responded", stats.responded, "#2d6a3f"]].map(([label, val, color]) => (
+                  <div key={label} style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: 26, fontWeight: 300, color, fontFamily: "'Playfair Display', serif", lineHeight: 1 }}>{val}</div>
+                    <div style={{ fontSize: 10, color: "#b0a898", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 3 }}>{label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div style={{ display: "flex", gap: 0 }}>
-              {[["Venues", stats.total, "#c8a96e"], ["Contacted", stats.contacted, "#b8860b"], ["Responded", stats.responded, "#2e7d32"]].map(([label, val, color]) => (
-                <div key={label} style={{ textAlign: "center", padding: "0 14px", borderLeft: "1px solid #1e1e1e" }}>
-                  <div style={{ fontSize: 20, fontWeight: 400, color, lineHeight: 1 }}>{val}</div>
-                  <div style={{ fontSize: 9, color: "#555", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 2 }}>{label}</div>
+
+            {/* Requirements pills */}
+            <div style={{ marginTop: 14, display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {Object.entries(REQUIREMENTS).map(([k, v]) => (
+                <span key={k} style={{
+                  fontSize: 11, padding: "4px 10px", borderRadius: 20,
+                  background: "#f5f1ec", color: "#6b5e52", border: "1px solid #e8e0d6",
+                }}>
+                  <span style={{ color: "#b0a898", marginRight: 4 }}>{k}:</span>{v}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Controls bar */}
+        <div style={{
+          background: "#fff",
+          borderBottom: "1px solid #ede8e1",
+          padding: "12px 32px",
+        }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <button onClick={runSearch} disabled={searching} style={{
+              background: searching ? "#f5f1ec" : "#c97d4e",
+              color: searching ? "#b0a898" : "#fff",
+              border: "none", padding: "9px 20px", borderRadius: 6,
+              fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 500,
+              cursor: searching ? "not-allowed" : "pointer",
+              transition: "all 0.15s",
+            }}>
+              {searching ? "⟳  Searching…" : "⚡  Run AI Search"}
+            </button>
+
+            <div style={{ display: "flex", gap: 2, background: "#f5f1ec", borderRadius: 6, padding: 3 }}>
+              {["All", ...STATUS_OPTIONS].map(s => (
+                <button key={s} onClick={() => setFilterStatus(s)} style={{
+                  background: filterStatus === s ? "#fff" : "transparent",
+                  color: filterStatus === s ? "#1a1a1a" : "#999",
+                  border: "none", padding: "5px 12px", borderRadius: 4,
+                  fontFamily: "'DM Sans', sans-serif", fontSize: 11, fontWeight: 500,
+                  cursor: "pointer",
+                  boxShadow: filterStatus === s ? "0 1px 3px rgba(0,0,0,0.08)" : "none",
+                  transition: "all 0.1s",
+                }}>{s}</button>
+              ))}
+            </div>
+
+            <button onClick={() => setEmailView(v => !v)} style={{
+              marginLeft: "auto", background: "transparent",
+              color: emailView ? "#c97d4e" : "#999",
+              border: `1px solid ${emailView ? "#c97d4e" : "#ddd"}`,
+              padding: "7px 16px", borderRadius: 6,
+              fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 500,
+              cursor: "pointer", transition: "all 0.15s",
+            }}>
+              {emailView ? "← Back to Board" : "📧  Email Template"}
+            </button>
+          </div>
+        </div>
+
+        {/* Search log */}
+        {searchLog.length > 0 && (
+          <div style={{ maxWidth: 1200, margin: "12px auto", padding: "0 32px" }}>
+            <div style={{
+              background: "#fff", border: "1px solid #ede8e1", borderRadius: 8,
+              padding: "10px 16px", maxHeight: 90, overflowY: "auto",
+            }}>
+              {searchLog.map((l, i) => (
+                <div key={i} style={{ fontSize: 11, lineHeight: 1.9, color: i === searchLog.length - 1 ? "#c97d4e" : "#b0a898" }}>
+                  <span style={{ color: "#d4cdc4", marginRight: 8 }}>{l.time}</span>{l.msg}
                 </div>
               ))}
             </div>
           </div>
-
-          <div style={{ marginTop: 14, display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {Object.entries(REQUIREMENTS).map(([k, v]) => (
-              <span key={k} style={{ fontSize: 10, padding: "3px 9px", border: "1px solid #1e1e1e", borderRadius: 2, color: "#666", background: "#0d0d0d" }}>
-                <span style={{ color: "#444", marginRight: 4 }}>{k}:</span>{v}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Controls */}
-        <div style={{ padding: "14px 28px", display: "flex", gap: 10, alignItems: "center", borderBottom: "1px solid #141414", flexWrap: "wrap" }}>
-          <button onClick={runSearch} disabled={searching} style={{
-            background: searching ? "#141414" : "#c8a96e", color: searching ? "#444" : "#0a0a0a",
-            border: "none", padding: "8px 18px", fontFamily: "Georgia, serif", fontSize: 12,
-            cursor: searching ? "not-allowed" : "pointer", borderRadius: 2, fontWeight: 700, letterSpacing: "0.04em",
-          }}>
-            {searching ? "⟳  Searching…" : "⚡  Run AI Search"}
-          </button>
-
-          <div style={{ display: "flex", gap: 3 }}>
-            {["All", ...STATUS_OPTIONS].map(s => (
-              <button key={s} onClick={() => setFilterStatus(s)} style={{
-                background: filterStatus === s ? "#181818" : "transparent",
-                color: filterStatus === s ? "#e8e0d4" : "#444",
-                border: filterStatus === s ? "1px solid #2a2a2a" : "1px solid transparent",
-                padding: "4px 10px", fontFamily: "Georgia, serif", fontSize: 10,
-                cursor: "pointer", borderRadius: 2, letterSpacing: "0.04em",
-              }}>{s}</button>
-            ))}
-          </div>
-
-          <button onClick={() => setEmailView(v => !v)} style={{
-            marginLeft: "auto", background: "transparent", color: "#555",
-            border: "1px solid #1e1e1e", padding: "4px 12px", fontFamily: "Georgia, serif",
-            fontSize: 10, cursor: "pointer", borderRadius: 2,
-          }}>
-            {emailView ? "← Board" : "📧 Email Template"}
-          </button>
-        </div>
-
-        {/* Log */}
-        {searchLog.length > 0 && (
-          <div style={{ margin: "12px 28px", background: "#0d0d0d", border: "1px solid #181818", borderRadius: 3, padding: "10px 14px", maxHeight: 100, overflowY: "auto" }}>
-            {searchLog.map((l, i) => (
-              <div key={i} style={{ fontSize: 10, fontFamily: "monospace", lineHeight: 1.9, color: i === searchLog.length - 1 ? "#c8a96e" : "#444" }}>
-                <span style={{ color: "#2a2a2a", marginRight: 8 }}>{l.time}</span>{l.msg}
-              </div>
-            ))}
-          </div>
         )}
 
-        {/* Content */}
-        <div style={{ padding: "18px 28px" }}>
+        {/* Main content */}
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "20px 32px 40px" }}>
           {emailView ? (
-            <div style={{ maxWidth: 660 }}>
-              <h2 style={{ fontSize: 14, fontWeight: 400, color: "#c8a96e", marginBottom: 14 }}>Email Template Editor</h2>
-              <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
-                {[["Venue name", templateVenue, setTemplateVenue], ["Contact name (optional)", templateContact, setTemplateContact]].map(([ph, val, set]) => (
-                  <input key={ph} value={val} onChange={e => set(e.target.value)} placeholder={ph} style={{
-                    flex: 1, background: "#0d0d0d", border: "1px solid #1e1e1e", color: "#e8e0d4",
-                    padding: "7px 10px", fontFamily: "Georgia, serif", fontSize: 11, borderRadius: 2,
-                  }} />
-                ))}
-              </div>
-              <div style={{ background: "#0d0d0d", border: "1px solid #1a1a1a", borderRadius: 3, padding: 18, marginBottom: 10 }}>
-                <pre style={{ fontFamily: "Georgia, serif", fontSize: 11, lineHeight: 1.9, color: "#bbb", whiteSpace: "pre-wrap", margin: 0 }}>
-                  {EMAIL_TEMPLATE(templateVenue || "the venue", templateContact)}
-                </pre>
-              </div>
-              <button onClick={() => {
-                navigator.clipboard.writeText(EMAIL_TEMPLATE(templateVenue || "the venue", templateContact));
-                setTemplateCopied(true);
-                setTimeout(() => setTemplateCopied(false), 2000);
-              }} style={{
-                background: templateCopied ? "#1a2a1a" : "#c8a96e", color: templateCopied ? "#2e7d32" : "#0a0a0a",
-                border: "none", padding: "8px 20px", fontFamily: "Georgia, serif", fontSize: 12,
-                cursor: "pointer", borderRadius: 2, fontWeight: 700, transition: "all 0.2s",
-              }}>
-                {templateCopied ? "✓ Copied!" : "Copy Email"}
-              </button>
-            </div>
+            <EmailTemplateView
+              templateVenue={templateVenue} setTemplateVenue={setTemplateVenue}
+              templateContact={templateContact} setTemplateContact={setTemplateContact}
+              templateCopied={templateCopied} setTemplateCopied={setTemplateCopied}
+            />
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
               {filtered.map(venue => (
-                <div key={venue.name} style={{
-                  background: "#0d0d0d", border: `1px solid ${venue.isNew ? "#c8a96e22" : "#161616"}`,
-                  borderRadius: 3, padding: "14px 16px", position: "relative",
-                }}>
-                  {venue.isNew && (
-                    <span style={{ position: "absolute", top: 10, right: 10, fontSize: 8, letterSpacing: "0.15em", color: "#c8a96e", background: "#c8a96e15", padding: "2px 6px", borderRadius: 1, textTransform: "uppercase" }}>New</span>
-                  )}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
-                    <div>
-                      <div style={{ fontSize: 14, color: "#f0e8dc", marginBottom: 2 }}>{venue.name}</div>
-                      <div style={{ fontSize: 10, color: "#444" }}>{venue.area} · {venue.zone} · {venue.type}</div>
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <div style={{ fontSize: 17, fontWeight: 700, color: venue.score >= 8 ? "#2e7d32" : venue.score >= 6 ? "#b8860b" : "#555", lineHeight: 1 }}>{venue.score}</div>
-                      <div style={{ fontSize: 8, color: "#333" }}>/10</div>
-                    </div>
-                  </div>
-
-                  <div style={{ fontSize: 11, color: "#666", lineHeight: 1.6, marginBottom: 10 }}>{venue.notes}</div>
-
-                  <select value={venue.status} onChange={e => updateVenue(venue.name, "status", e.target.value)} style={{
-                    width: "100%", background: "#0a0a0a", color: STATUS_COLORS[venue.status] || "#888",
-                    border: "1px solid #1e1e1e", padding: "4px 7px", fontSize: 10,
-                    fontFamily: "Georgia, serif", borderRadius: 2, cursor: "pointer", marginBottom: 8,
-                  }}>
-                    {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
-                  </select>
-
-                  <textarea value={venue.userNotes} onChange={e => updateVenue(venue.name, "userNotes", e.target.value)}
-                    placeholder="Contact name, price quote, notes…"
-                    style={{
-                      width: "100%", background: "#080808", border: "1px solid #161616", color: "#777",
-                      fontSize: 10, fontFamily: "Georgia, serif", padding: "5px 7px",
-                      borderRadius: 2, resize: "vertical", minHeight: 38, boxSizing: "border-box",
-                      lineHeight: 1.6, marginBottom: 8,
-                    }}
-                  />
-
-                  <div style={{ display: "flex", gap: 6 }}>
-                    <button onClick={() => setActiveEmail(venue)} style={{
-                      flex: 1, background: "transparent", border: "1px solid #1e1e1e",
-                      color: "#777", padding: "5px", fontSize: 10, fontFamily: "Georgia, serif", cursor: "pointer", borderRadius: 2,
-                    }}>Preview Email</button>
-                    <button onClick={() => copyEmail(venue)} style={{
-                      flex: 1, background: venue.emailCopied ? "#0f1f0f" : "#141414",
-                      border: `1px solid ${venue.emailCopied ? "#2e7d32" : "#1e1e1e"}`,
-                      color: venue.emailCopied ? "#2e7d32" : "#c8a96e",
-                      padding: "5px", fontSize: 10, fontFamily: "Georgia, serif", cursor: "pointer", borderRadius: 2, transition: "all 0.2s",
-                    }}>{venue.emailCopied ? "✓ Copied!" : "Copy Email"}</button>
-                  </div>
-                </div>
+                <VenueCard
+                  key={venue.name}
+                  venue={venue}
+                  onUpdate={updateVenue}
+                  onCopyEmail={copyEmail}
+                  onPreviewEmail={() => setActiveEmail(venue)}
+                />
               ))}
             </div>
           )}
@@ -335,27 +315,168 @@ Each object: {name, area, zone, type, notes, website}. Max 3 venues. No preamble
       {/* Email modal */}
       {activeEmail && (
         <div onClick={() => setActiveEmail(null)} style={{
-          position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 100,
-          display: "flex", alignItems: "center", justifyContent: "center", padding: 28,
+          position: "fixed", inset: 0, background: "rgba(26,26,26,0.5)",
+          backdropFilter: "blur(4px)", zIndex: 100,
+          display: "flex", alignItems: "center", justifyContent: "center", padding: 24,
         }}>
           <div onClick={e => e.stopPropagation()} style={{
-            background: "#0d0d0d", border: "1px solid #222", borderRadius: 4,
-            padding: 24, maxWidth: 620, width: "100%", maxHeight: "80vh", overflowY: "auto",
+            background: "#fff", borderRadius: 12, padding: 28,
+            maxWidth: 620, width: "100%", maxHeight: "82vh", overflowY: "auto",
+            boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
           }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 14 }}>
-              <h3 style={{ margin: 0, fontSize: 13, fontWeight: 400, color: "#c8a96e" }}>Enquiry — {activeEmail.name}</h3>
-              <button onClick={() => setActiveEmail(null)} style={{ background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: 18, lineHeight: 1 }}>×</button>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 400, color: "#1a1a1a" }}>
+                Enquiry — {activeEmail.name}
+              </h3>
+              <button onClick={() => setActiveEmail(null)} style={{
+                background: "#f5f1ec", border: "none", borderRadius: "50%",
+                width: 28, height: 28, cursor: "pointer", fontSize: 14, color: "#666",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>×</button>
             </div>
-            <pre style={{ fontFamily: "Georgia, serif", fontSize: 11, lineHeight: 1.9, color: "#bbb", whiteSpace: "pre-wrap", margin: 0 }}>
+            <pre style={{
+              fontFamily: "'DM Sans', sans-serif", fontSize: 12,
+              lineHeight: 1.85, color: "#444", whiteSpace: "pre-wrap", margin: 0,
+              background: "#faf8f5", borderRadius: 8, padding: 16,
+            }}>
               {EMAIL_TEMPLATE(activeEmail.name, "")}
             </pre>
             <button onClick={() => { navigator.clipboard.writeText(EMAIL_TEMPLATE(activeEmail.name, "")); setActiveEmail(null); }} style={{
-              marginTop: 14, background: "#c8a96e", color: "#0a0a0a", border: "none",
-              padding: "7px 18px", fontFamily: "Georgia, serif", fontSize: 11, cursor: "pointer", borderRadius: 2, fontWeight: 700,
+              marginTop: 16, background: "#c97d4e", color: "#fff",
+              border: "none", padding: "10px 22px", borderRadius: 6,
+              fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 500,
+              cursor: "pointer",
             }}>Copy & Close</button>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+function VenueCard({ venue, onUpdate, onCopyEmail, onPreviewEmail }) {
+  const scoreColor = venue.score >= 8 ? "#2d6a3f" : venue.score >= 6 ? "#92660a" : "#b0a898";
+  const statusStyle = STATUS_STYLES[venue.status] || {};
+
+  return (
+    <div style={{
+      background: "#fff",
+      border: venue.isNew ? "1.5px solid #c97d4e" : "1px solid #ede8e1",
+      borderRadius: 10,
+      padding: "16px 18px",
+      position: "relative",
+      transition: "box-shadow 0.15s",
+    }}
+      onMouseEnter={e => e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.07)"}
+      onMouseLeave={e => e.currentTarget.style.boxShadow = "none"}
+    >
+      {venue.isNew && (
+        <span style={{
+          position: "absolute", top: -1, right: 14,
+          background: "#c97d4e", color: "#fff",
+          fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase",
+          padding: "2px 8px", borderRadius: "0 0 6px 6px", fontWeight: 600,
+        }}>New</span>
+      )}
+
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
+        <div style={{ flex: 1, paddingRight: 12 }}>
+          <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 15, color: "#1a1a1a", marginBottom: 2 }}>
+            {venue.name}
+          </div>
+          <div style={{ fontSize: 11, color: "#b0a898", fontWeight: 400 }}>
+            {venue.area} · {venue.zone} · {venue.type}
+          </div>
+        </div>
+        <div style={{ textAlign: "right", flexShrink: 0 }}>
+          <div style={{ fontSize: 20, fontWeight: 300, color: scoreColor, fontFamily: "'Playfair Display', serif", lineHeight: 1 }}>{venue.score}</div>
+          <div style={{ fontSize: 9, color: "#ccc" }}>/10</div>
+        </div>
+      </div>
+
+      <p style={{ fontSize: 12, color: "#7a6e65", lineHeight: 1.65, marginBottom: 12 }}>{venue.notes}</p>
+
+      {/* Status */}
+      <select value={venue.status} onChange={e => onUpdate(venue.name, "status", e.target.value)} style={{
+        width: "100%", padding: "6px 10px", borderRadius: 6, marginBottom: 8,
+        border: "1px solid #ede8e1",
+        background: statusStyle.bg || "#f5f1ec",
+        color: statusStyle.color || "#666",
+        fontSize: 11, fontWeight: 500, cursor: "pointer",
+        appearance: "none", WebkitAppearance: "none",
+      }}>
+        {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
+      </select>
+
+      {/* Notes */}
+      <textarea
+        value={venue.userNotes}
+        onChange={e => onUpdate(venue.name, "userNotes", e.target.value)}
+        placeholder="Contact name, price quoted, call notes…"
+        style={{
+          width: "100%", background: "#faf8f5", border: "1px solid #ede8e1",
+          color: "#555", fontSize: 11, padding: "7px 10px",
+          borderRadius: 6, minHeight: 44, lineHeight: 1.65, marginBottom: 10,
+        }}
+      />
+
+      {/* Actions */}
+      <div style={{ display: "flex", gap: 6 }}>
+        <button onClick={onPreviewEmail} style={{
+          flex: 1, background: "#f5f1ec", border: "none",
+          color: "#7a6e65", padding: "7px", fontSize: 11, fontWeight: 500,
+          borderRadius: 6, cursor: "pointer",
+        }}>Preview Email</button>
+        <button onClick={() => onCopyEmail(venue)} style={{
+          flex: 1,
+          background: venue.emailCopied ? "#f0f7f1" : "#fff",
+          border: `1px solid ${venue.emailCopied ? "#2d6a3f" : "#ede8e1"}`,
+          color: venue.emailCopied ? "#2d6a3f" : "#c97d4e",
+          padding: "7px", fontSize: 11, fontWeight: 500,
+          borderRadius: 6, cursor: "pointer", transition: "all 0.15s",
+        }}>{venue.emailCopied ? "✓ Copied!" : "Copy Email"}</button>
+      </div>
+    </div>
+  );
+}
+
+function EmailTemplateView({ templateVenue, setTemplateVenue, templateContact, setTemplateContact, templateCopied, setTemplateCopied }) {
+  const email = EMAIL_TEMPLATE(templateVenue || "the venue", templateContact);
+  const inputStyle = {
+    background: "#fff", border: "1px solid #ede8e1", color: "#1a1a1a",
+    padding: "9px 12px", borderRadius: 6, fontSize: 13, flex: 1,
+    fontFamily: "'DM Sans', sans-serif",
+    outline: "none",
+  };
+
+  return (
+    <div style={{ maxWidth: 680 }}>
+      <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 400, color: "#1a1a1a", marginBottom: 16 }}>
+        Email Template
+      </h2>
+      <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
+        <input value={templateVenue} onChange={e => setTemplateVenue(e.target.value)} placeholder="Venue name" style={inputStyle} />
+        <input value={templateContact} onChange={e => setTemplateContact(e.target.value)} placeholder="Contact name (optional)" style={inputStyle} />
+      </div>
+      <div style={{ background: "#fff", border: "1px solid #ede8e1", borderRadius: 10, padding: 20, marginBottom: 12 }}>
+        <pre style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, lineHeight: 1.85, color: "#555", whiteSpace: "pre-wrap", margin: 0 }}>
+          {email}
+        </pre>
+      </div>
+      <button onClick={() => {
+        navigator.clipboard.writeText(email);
+        setTemplateCopied(true);
+        setTimeout(() => setTemplateCopied(false), 2000);
+      }} style={{
+        background: templateCopied ? "#f0f7f1" : "#c97d4e",
+        color: templateCopied ? "#2d6a3f" : "#fff",
+        border: templateCopied ? "1px solid #2d6a3f" : "none",
+        padding: "10px 24px", borderRadius: 6,
+        fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 500,
+        cursor: "pointer", transition: "all 0.2s",
+      }}>
+        {templateCopied ? "✓ Copied to clipboard!" : "Copy Email"}
+      </button>
+    </div>
   );
 }
