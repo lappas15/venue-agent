@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #0a0a0a;
+  color: #e8e0d4;
+  font-family: 'Georgia', serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: #c8a96e33;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 2px;
+}
+
+textarea:focus, input:focus, select:focus {
+  outline: 1px solid #333;
+}
