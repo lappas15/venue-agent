@@ -35,42 +35,41 @@ const STATUS_STYLES = {
   "Not suitable":     { bg: "#fdf0f0", color: "#a02d2d" },
 };
 
-const SEARCH_SOURCES = [
-  { label: "Tagvenue — London event spaces", type: "fetch", url: "https://www.tagvenue.com/hire-venues/london" },
-  { label: "Designmynight — London venue hire", type: "fetch", url: "https://www.designmynight.com/london/venue-hire" },
-  { label: "Time Out — Best event spaces London", type: "fetch", url: "https://www.timeout.com/london/things-to-do/best-event-spaces-in-london" },
-  { label: "VenueScanner — London event spaces", type: "fetch", url: "https://venuescanner.com/london/event-spaces" },
-  { label: "Google — upmarket arts venue hire London Zone 1 2", type: "search", query: "upmarket arts venue private hire London Zone 1 2 live band dance floor evening" },
-  { label: "Google — bar with private hire space London live music", type: "search", query: "bar with private hire space London Zone 1 2 live music dance not a club" },
-  { label: "Google — gallery event space hire London 100 guests", type: "search", query: "gallery event space hire London Zone 1 2 100 guests evening 2026" },
-  { label: "Google — independent promoter venue London Thursday Friday", type: "search", query: "independent promoter event venue London Zone 2 Thursday Friday affordable hire live music" },
-  { label: "Google — restaurant basement private hire London dance", type: "search", query: "restaurant basement private hire London Zone 1 2 live band dance evening event" },
-  { label: "Google — Hackney Shoreditch event hire venue band", type: "search", query: "event hire venue Hackney Shoreditch Dalston live band evening 100 guests" },
-  { label: "Google — Brixton Peckham Clapham venue hire Zone 2", type: "search", query: "private hire event venue Brixton Peckham Clapham Zone 2 London live music evening" },
-  { label: "Google — supper club private hire London live band", type: "search", query: "supper club private hire space London Zone 1 live band dance" },
-  { label: "Google — warehouse creative event space London affordable", type: "search", query: "warehouse creative event space hire London Zone 2 affordable private hire live music" },
-  { label: "Google — members club private hire London evening event", type: "search", query: "members club private hire London Zone 1 2 live band evening event not nightclub" },
-  { label: "Google — arts centre event hire London Zone 1 2", type: "search", query: "arts centre event space hire London Zone 1 2 live music evening private hire" },
+// Each prompt targets a different slice of the venue landscape
+const SEARCH_PASSES = [
+  { label: "Arts centres & cultural venues", prompt: "List real London arts centres and cultural venues in Zone 1-2 that hire out spaces for evening events: places like Rich Mix, EartH Hackney, Barbican, Roundhouse, Battersea Arts Centre, Camden Roundhouse, Rich Mix Shoreditch, Hackney Empire, Arcola Theatre, Bush Theatre, Lyric Hammersmith, Southbank Centre spaces, Laban Trinity, etc. Include any similar ones you know. For each give their actual website URL." },
+  { label: "Upmarket bars with private hire", prompt: "List real upmarket bars and cocktail bars in London Zone 1-2 that have private hire spaces or back rooms suitable for 80-120 people with live music: places like Trailer Happiness, Evans & Peel, Callooh Callay, Swift Bar, Nightjar, Oriole, The Gibson, Quo Vadis, Barts, etc. Include any similar ones you know. For each give their actual website URL." },
+  { label: "Gallery & creative spaces", prompt: "List real art galleries and creative spaces in London Zone 1-2 that hire out for evening events: places like Protein Studios, Ugly Duck, Bermondsey 167, Printworks London, Victoria House, The Truman Brewery spaces, Netil House, Bethnal Green Working Men's Club, etc. Include similar ones. For each give their actual website URL." },
+  { label: "Restaurant private dining & basement spaces", prompt: "List real London restaurants in Zone 1-2 with private dining rooms or basement event spaces that could host 80-120 people for a live music evening: places like Brasserie Zedel, Quo Vadis, Bocca di Lupo, Dishoom private rooms, Bob Bob Ricard, etc. Include similar ones. For each give their actual website URL." },
+  { label: "Hackney & East London independents", prompt: "List real independent event venues and spaces in Hackney, Dalston, Bethnal Green, Bow, Clapton, London Fields area (Zone 2) suitable for live music dance events 80-120 people: places like Netil360, The Laundry, Oslo Hackney, Servant Jazz Quarters, Climpson's Arch, Three Colts, etc. Include similar ones. For each give their actual website URL." },
+  { label: "South London venues Zone 1-2", prompt: "List real event venues in South London Zone 1-2 — Brixton, Peckham, Camberwell, Elephant & Castle, Vauxhall, Stockwell — suitable for live music dance events 80-120 people: places like Brixton House, Dogstar Brixton, The Ritzy private spaces, Peckham Levels, Bussey Building, Corsica Studios, Oval Space, Printworks, etc. Include similar ones. For each give their actual website URL." },
+  { label: "Members clubs & private venues", prompt: "List real members clubs, private members venues and semi-private spaces in London Zone 1-2 that do external private hire for evening events 80-120 people: places like Soho House spaces, The Hospital Club, Century Club, Home House, Groucho Club private rooms, The Curtain, etc. Include similar ones. For each give their actual website URL." },
+  { label: "North London — Islington, Camden, King's Cross", prompt: "List real event venues in North London Zone 1-2 — Islington, Angel, King's Cross, Caledonian Road, Camden, Kentish Town — suitable for live music dance events 80-120 people: places like Union Chapel, The Lexington, Scala private hire, Jazz Cafe, The Garage, Islington Assembly Hall, Shaftesbury Centre, etc. Include similar ones. For each give their actual website URL." },
+  { label: "West London — Notting Hill, Ladbroke Grove, Shepherd's Bush", prompt: "List real event venues in West London Zone 1-2 — Notting Hill, Ladbroke Grove, Shepherd's Bush, Hammersmith, Chiswick — suitable for live music dance events 80-120 people. Include actual venue names with website URLs." },
+  { label: "Unique & unusual spaces", prompt: "List real unique or unusual spaces in London Zone 1-2 that hire out for private events — rooftops, railway arches, converted warehouses, historic buildings, basement clubs — suitable for 80-120 people with live music. Places like Netil360, Roof East, Pop Brixton spaces, LASSCO, etc. Include similar ones. For each give their actual website URL." },
 ];
 
-const SYSTEM_PROMPT = `You are a venue researcher for a live music dance event in London. Find real, specific venues matching:
-- Zone 1 or Zone 2 London only
-- NOT a nightclub — upmarket bars, arts spaces, galleries, restaurants with event rooms, creative spaces
-- Capacity 80–120 people
-- Permits live bands with decent acoustics or clearable space
-- Hire up to £1,500 OR open to bar-revenue deal
+const SYSTEM_PROMPT = `You are an expert on London event venues with deep knowledge of the independent venue scene.
+The user needs venues for a live music dance event: 80-120 guests, Zone 1-2 London, upmarket but not a nightclub, live band permitted, hire budget up to £1,500 or bar-revenue deal.
 
-For each venue return: name, area (neighbourhood), zone (Zone 1/2), type (Bar/Gallery/Arts centre/etc), notes (concise why it fits), url (venue's own website or listing URL — NOT a search engine URL).
+For each venue you list, return a JSON object with:
+- name: exact venue name
+- area: neighbourhood (e.g. Shoreditch, Hackney, Soho)  
+- zone: London travel zone (Zone 1, Zone 2, or Zone 1-2)
+- type: type of space (Arts centre, Bar, Gallery, Restaurant, Event space, etc.)
+- notes: 1-2 sentences on why it suits this event — mention capacity, hire model if known, any relevant features
+- url: the venue's actual website URL (e.g. https://richmix.org.uk) — make your best effort to give a real URL
 
-Return ONLY a valid raw JSON array. No preamble, no markdown, no explanation. Raw JSON only. Include as many real distinct venues as possible — aim for at least 8 per pass.`;
+Return ONLY a valid raw JSON array of venue objects. No preamble, no explanation, no markdown. Just the JSON array.
+List as many distinct real venues as you can — minimum 5, ideally 8-10 per response.`;
 
 function scoreVenue(v) {
   let s = 0;
   const combined = ((v.notes || "") + (v.type || "") + (v.area || "")).toLowerCase();
   if ((v.zone || "").includes("Zone 1")) s += 3;
   else if ((v.zone || "").includes("Zone 2")) s += 2;
-  if (["bar deal","bar revenue","bar take","bar-revenue","no hire fee"].some(k => combined.includes(k))) s += 3;
-  if (["arts","gallery","restaurant","creative","not a club","arts centre"].some(k => combined.includes(k))) s += 2;
+  if (["bar deal","bar revenue","bar take","no hire fee"].some(k => combined.includes(k))) s += 3;
+  if (["arts","gallery","restaurant","creative","not a club","arts centre","cultural"].some(k => combined.includes(k))) s += 2;
   if (["dance","acoustic","clearable","live music","live band"].some(k => combined.includes(k))) s += 2;
   return Math.min(10, s);
 }
@@ -79,7 +78,7 @@ export default function VenueAgent() {
   const [venues, setVenues] = useState([]);
   const [searching, setSearching] = useState(false);
   const [searchLog, setSearchLog] = useState([]);
-  const [progress, setProgress] = useState({ done: 0, total: SEARCH_SOURCES.length });
+  const [progress, setProgress] = useState({ done: 0, total: SEARCH_PASSES.length });
   const [activeEmail, setActiveEmail] = useState(null);
   const [filterStatus, setFilterStatus] = useState("All");
   const [emailView, setEmailView] = useState(false);
@@ -103,19 +102,21 @@ export default function VenueAgent() {
     return newOnes.length;
   };
 
-  const callClaude = async (userMessage) => {
+  const callClaude = async (prompt) => {
     const res = await fetch("/api/claude", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "claude-sonnet-4-20250514",
-        max_tokens: 4000,
+        max_tokens: 3000,
         system: SYSTEM_PROMPT,
-        tools: [{ type: "web_search_20250305", name: "web_search" }],
-        messages: [{ role: "user", content: userMessage }],
+        messages: [{ role: "user", content: prompt }],
       }),
     });
-    if (!res.ok) throw new Error(`API ${res.status}`);
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err?.anthropic_error?.error?.message || `API ${res.status}`);
+    }
     return res.json();
   };
 
@@ -123,8 +124,7 @@ export default function VenueAgent() {
     try {
       const s = text.indexOf("["), e = text.lastIndexOf("]");
       if (s === -1 || e === -1) return [];
-      const parsed = JSON.parse(text.slice(s, e + 1));
-      return Array.isArray(parsed) ? parsed : [];
+      return JSON.parse(text.slice(s, e + 1));
     } catch { return []; }
   };
 
@@ -133,31 +133,28 @@ export default function VenueAgent() {
     setVenues([]);
     seenNames.current = new Set();
     setSearchLog([]);
-    setProgress({ done: 0, total: SEARCH_SOURCES.length });
-    log(`Starting deep search across ${SEARCH_SOURCES.length} sources…`, "start");
+    setProgress({ done: 0, total: SEARCH_PASSES.length });
+    log(`Starting search across ${SEARCH_PASSES.length} venue categories…`, "start");
 
     let total = 0;
-    for (let i = 0; i < SEARCH_SOURCES.length; i++) {
-      const src = SEARCH_SOURCES[i];
-      log(`[${i+1}/${SEARCH_SOURCES.length}] ${src.label}`);
+    for (let i = 0; i < SEARCH_PASSES.length; i++) {
+      const pass = SEARCH_PASSES[i];
+      log(`[${i+1}/${SEARCH_PASSES.length}] ${pass.label}`);
       try {
-        const msg = src.type === "fetch"
-          ? `Fetch and read this page, extract every matching venue. Return JSON array.\nURL: ${src.url}`
-          : `Search the web: "${src.query}"\nReturn a JSON array of all matching London venues you find, each with name, area, zone, type, notes, url.`;
-        const data = await callClaude(msg);
+        const data = await callClaude(pass.prompt);
         const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
         const found = extractVenues(text);
         const added = addVenues(found);
         total += added;
-        log(`  ${added > 0 ? "✓ " + added + " new venue" + (added !== 1 ? "s" : "") : "– Nothing new"}`, added > 0 ? "success" : "muted");
+        log(`  ${added > 0 ? `✓ ${added} venue${added !== 1 ? "s" : ""} added` : "– Nothing new this pass"}`, added > 0 ? "success" : "muted");
       } catch (err) {
         log(`  ✗ ${err.message}`, "error");
       }
-      setProgress({ done: i + 1, total: SEARCH_SOURCES.length });
-      await new Promise(r => setTimeout(r, 400));
+      setProgress({ done: i + 1, total: SEARCH_PASSES.length });
+      await new Promise(r => setTimeout(r, 300));
     }
 
-    log(`✅ Complete — ${total} venues discovered`, "done");
+    log(`✅ Complete — ${total} venues discovered across ${SEARCH_PASSES.length} categories`, "done");
     setSearching(false);
   };
 
@@ -171,7 +168,11 @@ export default function VenueAgent() {
   };
 
   const filtered = filterStatus === "All" ? venues : venues.filter(v => v.status === filterStatus);
-  const stats = { total: venues.length, contacted: venues.filter(v => v.status === "Enquiry sent").length, responded: venues.filter(v => v.status === "Responded").length };
+  const stats = {
+    total: venues.length,
+    contacted: venues.filter(v => v.status === "Enquiry sent").length,
+    responded: venues.filter(v => v.status === "Responded").length,
+  };
   const pct = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
@@ -217,21 +218,21 @@ export default function VenueAgent() {
         <div style={{background:"#fff",borderBottom:"1px solid #e8e2da",padding:"10px 32px"}}>
           <div style={{maxWidth:1280,margin:"0 auto",display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
             <button onClick={runSearch} disabled={searching} style={{background:searching?"#f0ede8":"#c97d4e",color:searching?"#b8afa4":"#fff",border:"none",padding:"9px 22px",borderRadius:7,fontSize:13,fontWeight:500,cursor:searching?"not-allowed":"pointer",whiteSpace:"nowrap"}}>
-              {searching ? `⟳  Searching… (${pct}%)` : venues.length > 0 ? "⟳  Search Again" : "⚡  Start Deep Search"}
+              {searching?`⟳  Searching… (${pct}%)`:venues.length>0?"⟳  Search Again":"⚡  Start Deep Search"}
             </button>
-            {searching && (
+            {searching&&(
               <div style={{flex:1,minWidth:100,maxWidth:200,height:4,background:"#f0ede8",borderRadius:2,overflow:"hidden"}}>
                 <div style={{width:`${pct}%`,height:"100%",background:"#c97d4e",transition:"width 0.4s ease",borderRadius:2}}/>
               </div>
             )}
-            {venues.length > 0 && !searching && (
+            {venues.length>0&&!searching&&(
               <div style={{display:"flex",gap:2,background:"#f5f2ee",borderRadius:7,padding:3}}>
                 {["All",...STATUS_OPTIONS].map(s=>(
                   <button key={s} onClick={()=>setFilterStatus(s)} style={{background:filterStatus===s?"#fff":"transparent",color:filterStatus===s?"#1a1a1a":"#999",border:"none",padding:"5px 11px",borderRadius:5,fontSize:11,fontWeight:500,cursor:"pointer",boxShadow:filterStatus===s?"0 1px 3px rgba(0,0,0,0.08)":"none",whiteSpace:"nowrap"}}>{s}</button>
                 ))}
               </div>
             )}
-            {venues.length > 0 && (
+            {venues.length>0&&(
               <button onClick={()=>setEmailView(v=>!v)} style={{marginLeft:"auto",background:"transparent",color:emailView?"#c97d4e":"#999",border:`1px solid ${emailView?"#c97d4e":"#ddd"}`,padding:"7px 16px",borderRadius:7,fontSize:12,fontWeight:500,cursor:"pointer"}}>
                 {emailView?"← Board":"📧  Email Template"}
               </button>
@@ -240,7 +241,7 @@ export default function VenueAgent() {
         </div>
 
         {/* Log */}
-        {searchLog.length > 0 && (
+        {searchLog.length>0&&(
           <div style={{maxWidth:1280,margin:"12px auto",padding:"0 32px"}}>
             <div style={{background:"#fff",border:"1px solid #e8e2da",borderRadius:8,padding:"10px 16px",maxHeight:120,overflowY:"auto",fontFamily:"monospace"}}>
               {searchLog.map((l,i)=>(
@@ -254,12 +255,12 @@ export default function VenueAgent() {
 
         {/* Main */}
         <main style={{maxWidth:1280,margin:"0 auto",padding:"20px 32px 60px"}}>
-          {venues.length===0 && !searching && (
+          {venues.length===0&&!searching&&(
             <div style={{textAlign:"center",padding:"80px 20px"}}>
               <div style={{fontSize:48,marginBottom:16}}>🏛</div>
               <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:22,fontWeight:400,color:"#555",marginBottom:10}}>Ready to search</h2>
-              <p style={{fontSize:14,color:"#999",maxWidth:420,margin:"0 auto 24px"}}>
-                Hits <strong>{SEARCH_SOURCES.length} sources</strong> — Tagvenue, Designmynight, Time Out, VenueScanner and targeted Google searches — to build your shortlist from scratch. No pre-loaded venues. Every result is discovered live.
+              <p style={{fontSize:14,color:"#999",maxWidth:460,margin:"0 auto 24px",lineHeight:1.7}}>
+                Searches <strong>{SEARCH_PASSES.length} venue categories</strong> — arts centres, upmarket bars, galleries, restaurant spaces, East London independents, South London, North London, members clubs, and more. Builds your shortlist from scratch with links included.
               </p>
               <button onClick={runSearch} style={{background:"#c97d4e",color:"#fff",border:"none",padding:"12px 28px",borderRadius:8,fontSize:14,fontWeight:500,cursor:"pointer"}}>
                 ⚡ Start Deep Search
@@ -267,18 +268,18 @@ export default function VenueAgent() {
             </div>
           )}
 
-          {searching && venues.length===0 && (
+          {searching&&venues.length===0&&(
             <div style={{textAlign:"center",padding:"60px 20px",color:"#b8afa4"}}>
-              <div style={{fontSize:14,marginBottom:6}}>Searching {SEARCH_SOURCES.length} sources…</div>
+              <div style={{fontSize:14,marginBottom:6}}>Searching {SEARCH_PASSES.length} venue categories…</div>
               <div style={{fontSize:12}}>Venues appear as they're discovered</div>
             </div>
           )}
 
-          {emailView && venues.length>0 && (
+          {emailView&&venues.length>0&&(
             <EmailTemplateView templateVenue={templateVenue} setTemplateVenue={setTemplateVenue} templateContact={templateContact} setTemplateContact={setTemplateContact} templateCopied={templateCopied} setTemplateCopied={setTemplateCopied}/>
           )}
 
-          {!emailView && venues.length>0 && (
+          {!emailView&&venues.length>0&&(
             <>
               <p style={{fontSize:12,color:"#b8afa4",marginBottom:16}}>
                 {filtered.length} venue{filtered.length!==1?"s":""}{filterStatus!=="All"?` · "${filterStatus}"`:""}{searching?" — still searching, updating live…":""}
@@ -293,20 +294,20 @@ export default function VenueAgent() {
         </main>
       </div>
 
-      {activeEmail && (
+      {activeEmail&&(
         <div onClick={()=>setActiveEmail(null)} style={{position:"fixed",inset:0,background:"rgba(26,26,26,0.45)",backdropFilter:"blur(4px)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
           <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:14,padding:28,maxWidth:640,width:"100%",maxHeight:"85vh",overflowY:"auto",boxShadow:"0 24px 64px rgba(0,0,0,0.14)"}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
               <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:17,fontWeight:400}}>Enquiry — {activeEmail.name}</h3>
               <button onClick={()=>setActiveEmail(null)} style={{background:"#f5f2ee",border:"none",borderRadius:"50%",width:30,height:30,cursor:"pointer",fontSize:16,color:"#888"}}>×</button>
             </div>
-            {activeEmail.url && <p style={{fontSize:11,color:"#b8afa4",marginBottom:12}}>Venue: <a href={activeEmail.url} target="_blank" rel="noopener noreferrer">{activeEmail.url}</a></p>}
+            {activeEmail.url&&<p style={{fontSize:11,color:"#b8afa4",marginBottom:12}}>Venue: <a href={activeEmail.url} target="_blank" rel="noopener noreferrer">{activeEmail.url}</a></p>}
             <pre style={{fontFamily:"'DM Sans',sans-serif",fontSize:12,lineHeight:1.85,color:"#444",whiteSpace:"pre-wrap",background:"#f7f5f2",borderRadius:8,padding:16,margin:0}}>
               {EMAIL_TEMPLATE(activeEmail.name,"")}
             </pre>
             <div style={{display:"flex",gap:8,marginTop:16}}>
               <button onClick={()=>{navigator.clipboard.writeText(EMAIL_TEMPLATE(activeEmail.name,""));setActiveEmail(null);}} style={{background:"#c97d4e",color:"#fff",border:"none",padding:"10px 22px",borderRadius:7,fontSize:13,fontWeight:500,cursor:"pointer"}}>Copy & Close</button>
-              {activeEmail.url && <a href={activeEmail.url} target="_blank" rel="noopener noreferrer" style={{background:"#f5f2ee",color:"#555",padding:"10px 18px",borderRadius:7,fontSize:13,fontWeight:500,display:"inline-flex",alignItems:"center"}}>Visit venue ↗</a>}
+              {activeEmail.url&&<a href={activeEmail.url} target="_blank" rel="noopener noreferrer" style={{background:"#f5f2ee",color:"#555",padding:"10px 18px",borderRadius:7,fontSize:13,fontWeight:500,display:"inline-flex",alignItems:"center",textDecoration:"none"}}>Visit venue ↗</a>}
             </div>
           </div>
         </div>
